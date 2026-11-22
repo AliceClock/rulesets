@@ -11,11 +11,9 @@ payload:
   # CDN
   - DOMAIN-SUFFIX,cms-twdigitalassets.com
   - DOMAIN-SUFFIX,twitter.map.fastly.net
-
-  # Ads
-  - DOMAIN-SUFFIX,ads-twitter.com
-
+  
   # Archived
+  - DOMAIN-SUFFIX,ads-twitter.com
   - DOMAIN-SUFFIX,tweetdeck.com
   - DOMAIN-SUFFIX,twitter.biz
   - DOMAIN-SUFFIX,twitterinc.com
