@@ -1,4 +1,5 @@
 payload:
+  # Core
   - DOMAIN-SUFFIX,fin.ai
   - DOMAIN-SUFFIX,finstatus.com
   - DOMAIN-SUFFIX,intercom.com

@@ -26,8 +26,6 @@ payload:
 
     # Advanced voice
     - DOMAIN-SUFFIX,chatgpt.livekit.cloud
-    - DOMAIN-SUFFIX,host.livekit.cloud
-    - DOMAIN-SUFFIX,turn.livekit.cloud
 
     # Telemetry / Ads
     - DOMAIN,openai.qualtrics.com

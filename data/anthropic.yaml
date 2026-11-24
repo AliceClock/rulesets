@@ -28,15 +28,6 @@ payload:
     # Telemetry
     - DOMAIN,o1158394.ingest.us.sentry.io
 
-    # Customer service
-    - DOMAIN-SUFFIX,intercom.io
-    - DOMAIN-SUFFIX,intercomcdn.com
-    - DOMAIN,cdn.usefathom.com
-
-    # KYC
-    - DOMAIN,withpersona.com
-    - DOMAIN,frompersona.com
-
     # Other
     - DOMAIN-SUFFIX,ant.dev
     - DOMAIN-SUFFIX,anthropic.team
