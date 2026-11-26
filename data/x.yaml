@@ -9,9 +9,9 @@ payload:
   - DOMAIN-SUFFIX,x.com
 
   # CDN
+  - DOMAIN,twitter.map.fastly.net
   - DOMAIN-SUFFIX,cms-twdigitalassets.com
-  - DOMAIN-SUFFIX,twitter.map.fastly.net
-  
+
   # Archived
   - DOMAIN-SUFFIX,ads-twitter.com
   - DOMAIN-SUFFIX,tweetdeck.com

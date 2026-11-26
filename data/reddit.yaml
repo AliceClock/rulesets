@@ -12,7 +12,7 @@ payload:
   - DOMAIN-SUFFIX,redditstatus.com
 
   # CDN
-  - DOMAIN-SUFFIX,reddit.map.fastly.net
+  - DOMAIN,reddit.map.fastly.net
 
   # Ads
-  - DOMAIN-SUFFIX,reddit.app.link
+  - DOMAIN,reddit.app.link
