@@ -1,6 +1,7 @@
 payload:
   # Core
   - DOMAIN-SUFFIX,byspotify.com
+  - DOMAIN-SUFFIX,confidence.dev
   - DOMAIN-SUFFIX,lifeatspotify.com
   - DOMAIN-SUFFIX,spoti.fi
   - DOMAIN-SUFFIX,spotify.com
@@ -16,11 +17,6 @@ payload:
   - DOMAIN-SUFFIX,tospotify.com
 
   # CDN
-  - DOMAIN-SUFFIX,spotify.com.edgesuite.net
-  - DOMAIN-SUFFIX,pscdn.co
-  - DOMAIN-SUFFIX,scdn.co
-  - DOMAIN-SUFFIX,spotifycdn.com
-  - DOMAIN-SUFFIX,spotifycdn.net
   - DOMAIN,audio-ak-spotify-com.akamaized.net
   - DOMAIN,audio4-ak-spotify-com.akamaized.net
   - DOMAIN,heads-ak-spotify-com.akamaized.net
@@ -28,6 +24,8 @@ payload:
   - DOMAIN,cdn-spotify-experiments.conductrics.com
   - DOMAIN,spotify.map.fastly.net
   - DOMAIN,spotify.map.fastlylb.net
-
-  # Other
-  - DOMAIN-SUFFIX,confidence.dev
+  - DOMAIN-SUFFIX,spotify.com.edgesuite.net
+  - DOMAIN-SUFFIX,pscdn.co
+  - DOMAIN-SUFFIX,scdn.co
+  - DOMAIN-SUFFIX,spotifycdn.com
+  - DOMAIN-SUFFIX,spotifycdn.net

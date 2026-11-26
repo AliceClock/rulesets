@@ -1,7 +1,7 @@
 payload:
   # Core
   - DOMAIN-SUFFIX,statsig.com
-  - DOMAIN-SUFFIX,statsigapi.com
+  - DOMAIN-SUFFIX,statsigapi.net
   - DOMAIN-SUFFIX,statsigcdn.com
   - DOMAIN-SUFFIX,featuregates.org
   - DOMAIN-SUFFIX,featureassets.org

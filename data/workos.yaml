@@ -1,0 +1,11 @@
+payload:
+  # Core
+  - DOMAIN-SUFFIX,authkit.app
+  - DOMAIN-SUFFIX,workos.com
+  - DOMAIN-SUFFIX,workos.dev
+  - DOMAIN-SUFFIX,workos-mail.com
+  - DOMAIN-SUFFIX,workoscdn.com
+
+  # API
+  - DOMAIN,workos.imgix.net
+  

@@ -24,8 +24,10 @@ payload:
   - DOMAIN-SUFFIX,discordstatus.com
   - DOMAIN-SUFFIX,hammerandchisel.com
 
-  # Customer Service
+  # Customer Service / Employee Access
   - DOMAIN,hammerandchisel.zendesk.com
+  - DOMAIN,discord.okta.com
+  - DOMAIN,vibeyard.tools
 
   # Google Cloud Storage
   - DOMAIN,discord-attachments-uploads-prd.storage.googleapis.com

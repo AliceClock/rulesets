@@ -7,8 +7,28 @@ payload:
   - DOMAIN-SUFFIX,intercom.io
   - DOMAIN-SUFFIX,intercom-mail.com
   - DOMAIN-SUFFIX,intercomassets.com
-  - DOMAIN-SUFFIX,intercomcdn.com
   - DOMAIN-SUFFIX,intercomhelpcenter.com
   - DOMAIN-SUFFIX,intercomstatus.com
+
+  # CDN
+  - DOMAIN-SUFFIX,intercomcdn.com
+  - DOMAIN-SUFFIX,intercomcdn.eu
+
+  # Messenger
+  - DOMAIN-SUFFIX,intercom-messenger.com
+  - DOMAIN-SUFFIX,intercom-chat.com
+  - DOMAIN-SUFFIX,intercom-sheets.com
+  
+  # Attachment
   - DOMAIN-SUFFIX,intercom-attachments.com
-  - DOMAIN-REGEX,intercom-attachments-\d+\.com$
+  - DOMAIN-SUFFIX,intercom-attachments-1.com
+  - DOMAIN-SUFFIX,intercom-attachments-2.com
+  - DOMAIN-SUFFIX,intercom-attachments-3.com
+  - DOMAIN-SUFFIX,intercom-attachments-4.com
+  - DOMAIN-SUFFIX,intercom-attachments-5.com
+  - DOMAIN-SUFFIX,intercom-attachments-6.com
+  - DOMAIN-SUFFIX,intercom-attachments-7.com
+  - DOMAIN-SUFFIX,intercom-attachments-8.com
+  - DOMAIN-SUFFIX,intercom-attachments-9.com
+  - DOMAIN-SUFFIX,intercom-attachments.eu
+  

@@ -1,21 +1,12 @@
 payload:
   # Core
-  - api-p.videomarket.jp
-  - +.dmm.co.jp
-  - +.dmm.com
-  - +.dmm-extension.com
-  - +.dmmapis.com
-  - +.dmmrex.com
+  - DOMAIN-SUFFIX,digitalcommerce.co.jp
+  - DOMAIN-SUFFIX,dmm.co.jp
+  - DOMAIN-SUFFIX,dmm.com
+  - DOMAIN-SUFFIX,dmm-corp.com
+  - DOMAIN-SUFFIX,dmm-extension.com
+  - DOMAIN-SUFFIX,dmmapis.com
+  - DOMAIN-SUFFIX,dmmrex.com
+  - DOMAIN-SUFFIX,fanza.com
+  - DOMAIN-SUFFIX,fanza.jp
   
-  # Ads/Tracking
-  - +.bluekai.com
-  - +.ad.games.dmm.com
-  - +.fout.jp
-  - +.gmossp-sp.jp
-  - +.i-mobile.co.jp
-  - +.im-apps.net
-  - +.impact-ad.jp
-  - +.ladsp.com
-  - +.microad.co.jp
-  - +.microad.jp
-  - +.socdm.com

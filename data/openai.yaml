@@ -1,33 +1,35 @@
 payload:
-    # Core
-    - DOMAIN-SUFFIX,chat.com
-    - DOMAIN-SUFFIX,chatgpt.com
-    - DOMAIN-SUFFIX,chatgpt.site
-    - DOMAIN-SUFFIX,crixet.com
-    - DOMAIN-SUFFIX,oaistatic.com
-    - DOMAIN-SUFFIX,oaiusercontent.com
-    - DOMAIN-SUFFIX,openai.com
-    - DOMAIN-SUFFIX,openai.org
-    - DOMAIN-SUFFIX,sora.com
+  # Core
+  - DOMAIN-SUFFIX,chat.com
+  - DOMAIN-SUFFIX,chatgpt.com
+  - DOMAIN-SUFFIX,chatgpt.site
+  - DOMAIN-SUFFIX,crixet.com
+  - DOMAIN-SUFFIX,oaistatic.com
+  - DOMAIN-SUFFIX,oaiusercontent.com
+  - DOMAIN-SUFFIX,openai.com
+  - DOMAIN-SUFFIX,openaifoundation.org
+  - DOMAIN-SUFFIX,sora.com
 
-    # CDN / API
-    - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
-    - DOMAIN-REGEX,^chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com$
-    - DOMAIN,openaiapi-site.azureedge.net
-    - DOMAIN,production-openaicom-storage.azureedge.net
-    - DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
-    - DOMAIN,openaicom.imgix.net
-    - DOMAIN,openaiassets.blob.core.windows.net
-    - DOMAIN,openaicomproductionae4b.blob.core.windows.net
-    
-    # Authentication
-    - DOMAIN-SUFFIX,client-api.arkoselabs.com
-    - DOMAIN,openai-api.arkoselabs.com
+  # CDN / API
+  - DOMAIN-REGEX,^chatgpt-async-webps-prod-[a-z0-9-]+-\d+\.webpubsub\.azure\.com$
+  - DOMAIN,openaiapi-site.azureedge.net
+  - DOMAIN,production-openaicom-storage.azureedge.net
+  - DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
+  - DOMAIN,openai.com.cdn.cloudflare.net
+  - DOMAIN,openaicom.imgix.net
+  - DOMAIN,cdn.openaimerge.com
+  - DOMAIN,openaiassets.blob.core.windows.net
+  - DOMAIN,openaicomproductionae4b.blob.core.windows.net
 
-    # Advanced voice
-    - DOMAIN-SUFFIX,chatgpt.livekit.cloud
+  # Authentication
+  - DOMAIN,openai-api.arkoselabs.com
 
-    # Telemetry / Ads
-    - DOMAIN,openai.qualtrics.com
-    - DOMAIN,o33249.ingest.sentry.io
-    - DOMAIN,o33249.ingest.us.sentry.io
+  # Advanced voice
+  - DOMAIN,chatgpt.livekit.cloud
+
+  # Telemetry / Ads
+  - DOMAIN-SUFFIX,oaistatsig.com
+  - DOMAIN,openai.qualtrics.com
+  - DOMAIN,o207216.ingest.sentry.io
+  - DOMAIN,o33249.ingest.sentry.io
+  
