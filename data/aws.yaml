@@ -1,0 +1,9 @@
+payload:
+  # AWS service endpoints · https://docs.aws.amazon.com/general/latest/gr/rande.html
+  - DOMAIN-SUFFIX,aws.amazon.com
+  - DOMAIN-SUFFIX,amazonaws.com
+  - DOMAIN-SUFFIX,amazonaws.com.cn
+  - DOMAIN-SUFFIX,api.aws
+
+  # Shared customer CDN · https://docs.aws.amazon.com/general/latest/gr/cf_region.html
+  - DOMAIN-SUFFIX,cloudfront.net

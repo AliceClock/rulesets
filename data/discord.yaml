@@ -9,25 +9,22 @@ payload:
   - DOMAIN-SUFFIX,discord.gg
   - DOMAIN-SUFFIX,discord.gift
   - DOMAIN-SUFFIX,discord.gifts
-  - DOMAIN-SUFFIX,discord.io
   - DOMAIN-SUFFIX,discord.media
   - DOMAIN-SUFFIX,discord.new
   - DOMAIN-SUFFIX,discord.store
-  - DOMAIN-SUFFIX,discord.tools
+  - DOMAIN-SUFFIX,discord-activities.com
+  - DOMAIN-SUFFIX,discordactivities.com
   - DOMAIN-SUFFIX,discordapp.com
   - DOMAIN-SUFFIX,discordapp.net
   - DOMAIN-SUFFIX,discordmerch.com
-  - DOMAIN-SUFFIX,discord-activities.com
-  - DOMAIN-SUFFIX,discordactivities.com
+  
   - DOMAIN-SUFFIX,discordsays.com
   - DOMAIN-SUFFIX,discordsez.com
   - DOMAIN-SUFFIX,discordstatus.com
   - DOMAIN-SUFFIX,hammerandchisel.com
 
-  # Customer Service / Employee Access
+  # Customer Service
   - DOMAIN,hammerandchisel.zendesk.com
-  - DOMAIN,discord.okta.com
-  - DOMAIN,vibeyard.tools
 
   # Google Cloud Storage
   - DOMAIN,discord-attachments-uploads-prd.storage.googleapis.com
@@ -38,6 +35,3 @@ payload:
   - DOMAIN-SUFFIX,bigbeans.solutions
   - DOMAIN-SUFFIX,watchanimeattheoffice.com
   
-  # Unused
-  - DOMAIN-SUFFIX,discordapp.io
-  - DOMAIN-SUFFIX,discordcdn.com
