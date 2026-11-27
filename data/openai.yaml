@@ -5,31 +5,20 @@ payload:
   - DOMAIN-SUFFIX,chatgpt.site
   - DOMAIN-SUFFIX,crixet.com
   - DOMAIN-SUFFIX,oaistatic.com
+  - DOMAIN-SUFFIX,oaistatsig.com
   - DOMAIN-SUFFIX,oaiusercontent.com
   - DOMAIN-SUFFIX,openai.com
-  - DOMAIN-SUFFIX,openaifoundation.org
+  - DOMAIN,cdn.openaimerge.com
   - DOMAIN-SUFFIX,sora.com
 
-  # CDN / API
-  - DOMAIN-REGEX,^chatgpt-async-webps-prod-[a-z0-9-]+-\d+\.webpubsub\.azure\.com$
-  - DOMAIN,openaiapi-site.azureedge.net
-  - DOMAIN,production-openaicom-storage.azureedge.net
-  - DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
-  - DOMAIN,openai.com.cdn.cloudflare.net
-  - DOMAIN,openaicom.imgix.net
-  - DOMAIN,cdn.openaimerge.com
-  - DOMAIN,openaiassets.blob.core.windows.net
-  - DOMAIN,openaicomproductionae4b.blob.core.windows.net
-
   # Authentication
+  - DOMAIN,client-api.arkoselabs.com
   - DOMAIN,openai-api.arkoselabs.com
 
   # Advanced voice
   - DOMAIN,chatgpt.livekit.cloud
 
-  # Telemetry / Ads
-  - DOMAIN-SUFFIX,oaistatsig.com
-  - DOMAIN,openai.qualtrics.com
+  # Telemetry
   - DOMAIN,o207216.ingest.sentry.io
   - DOMAIN,o33249.ingest.sentry.io
   

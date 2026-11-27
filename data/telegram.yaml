@@ -1,34 +1,24 @@
 payload:
   # Core
+  - DOMAIN-SUFFIX,cdn-telegram.org
+  - DOMAIN-SUFFIX,comments.app
   - DOMAIN-SUFFIX,contest.com
+  - DOMAIN-SUFFIX,graph.org
   - DOMAIN-SUFFIX,quiz.directory
   - DOMAIN-SUFFIX,stel.com
   - DOMAIN-SUFFIX,t.me
   - DOMAIN-SUFFIX,tdesktop.com
+  - DOMAIN-SUFFIX,te.legra.ph
   - DOMAIN-SUFFIX,telega.one
   - DOMAIN-SUFFIX,telegra.ph
   - DOMAIN-SUFFIX,telegram.dog
   - DOMAIN-SUFFIX,telegram.me
   - DOMAIN-SUFFIX,telegram.org
+  - DOMAIN-SUFFIX,telegram.space
+  - DOMAIN-SUFFIX,telegram-cdn.org
   - DOMAIN-SUFFIX,telesco.pe
   - DOMAIN-SUFFIX,tg.dev
   - DOMAIN-SUFFIX,tx.me
-  
-  # CDN
-  - DOMAIN-SUFFIX,cdn-telegram.org
-  - DOMAIN-SUFFIX,telegram-cdn.org
-
-  # TON
-  - DOMAIN-SUFFIX,ton.org
-  - DOMAIN-SUFFIX,toncenter.com
-  - DOMAIN-SUFFIX,fragment.com
-  - DOMAIN-SUFFIX,fragment.ir
-
-  # Other
-  - DOMAIN-SUFFIX,comments.app
-  - DOMAIN-SUFFIX,graph.org
-  - DOMAIN,te.legra.ph
-  - DOMAIN-SUFFIX,telegram.space
 
   # IP
   - IP-CIDR,91.105.192.0/23,no-resolve

@@ -23,7 +23,6 @@ payload:
   - DOMAIN,anthropic.auth0.com
 
   # Telemetry
-  - DOMAIN,o1158394.ingest.sentry.io
   - DOMAIN,o1158394.ingest.us.sentry.io
 
   # IP / ASN
