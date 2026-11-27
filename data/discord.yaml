@@ -4,7 +4,6 @@ payload:
   - DOMAIN-SUFFIX,discord.app
   - DOMAIN-SUFFIX,discord.co
   - DOMAIN-SUFFIX,discord.com
-  - DOMAIN-SUFFIX,discord.design
   - DOMAIN-SUFFIX,discord.dev
   - DOMAIN-SUFFIX,discord.gg
   - DOMAIN-SUFFIX,discord.gift
@@ -17,7 +16,6 @@ payload:
   - DOMAIN-SUFFIX,discordapp.com
   - DOMAIN-SUFFIX,discordapp.net
   - DOMAIN-SUFFIX,discordmerch.com
-  
   - DOMAIN-SUFFIX,discordsays.com
   - DOMAIN-SUFFIX,discordsez.com
   - DOMAIN-SUFFIX,discordstatus.com
@@ -28,10 +26,3 @@ payload:
 
   # Google Cloud Storage
   - DOMAIN,discord-attachments-uploads-prd.storage.googleapis.com
-
-  # Other
-  - DOMAIN-SUFFIX,airhorn.solutions
-  - DOMAIN-SUFFIX,airhornbot.com
-  - DOMAIN-SUFFIX,bigbeans.solutions
-  - DOMAIN-SUFFIX,watchanimeattheoffice.com
-  
