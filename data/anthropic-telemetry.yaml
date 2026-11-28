@@ -1,4 +1,5 @@
 payload:
+  # Telemetry
   - DOMAIN,a-api.anthropic.com
   - DOMAIN,a-cdn.anthropic.com
   - DOMAIN,browser-intake-us5-datadoghq.com

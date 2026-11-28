@@ -17,7 +17,3 @@ payload:
 
   # Advanced voice
   - DOMAIN,chatgpt.livekit.cloud
-
-  # Telemetry
-  - DOMAIN,o207216.ingest.sentry.io
-  - DOMAIN,o33249.ingest.sentry.io
