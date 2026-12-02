@@ -1,7 +1,0 @@
-payload:
-  # Core
-  - DOMAIN-SUFFIX,civitai.com
-  - DOMAIN-SUFFIX,civitai.red
-
-  # Object Storage
-  - DOMAIN,civitai-delivery-worker-prod.5ac0637cfd0766c97916cefa3764fbdf.r2.cloudflarestorage.com

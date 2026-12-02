@@ -1,6 +1,0 @@
-payload:
-  # pixiv site and help center · https://www.pixiv.help/hc/en-us/articles/55002843574681-About-pixiv-official-accounts
-  - DOMAIN-SUFFIX,pixiv.net
-  - DOMAIN-SUFFIX,pixiv.help
-  # Image CDN used by pixiv and its products
-  - DOMAIN-SUFFIX,pximg.net

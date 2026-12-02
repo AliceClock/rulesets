@@ -1,0 +1,7 @@
+# Core
+DOMAIN-SUFFIX,authkit.app
+DOMAIN-SUFFIX,workos.com
+DOMAIN-SUFFIX,workoscdn.com
+
+# CDN
+DOMAIN,workos.imgix.net

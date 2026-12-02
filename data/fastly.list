@@ -1,0 +1,19 @@
+# Core
+DOMAIN-SUFFIX,edgecompute.app
+DOMAIN-SUFFIX,fastly.com
+DOMAIN-SUFFIX,fastly.dev
+DOMAIN-SUFFIX,fastly.io
+DOMAIN-SUFFIX,fastly.net
+DOMAIN-SUFFIX,fastly.zone
+DOMAIN-SUFFIX,fastly-edge.com
+DOMAIN-SUFFIX,fastly-insights.com
+DOMAIN-SUFFIX,fastly-masque.net
+DOMAIN-SUFFIX,fastlycdn.net
+DOMAIN-SUFFIX,fastlydns.com
+DOMAIN-SUFFIX,fastlydns.dev
+DOMAIN-SUFFIX,fastlydns.net
+DOMAIN-SUFFIX,fastlydns.org
+DOMAIN-SUFFIX,fastlydns.zone
+DOMAIN-SUFFIX,fastlylabs.com
+DOMAIN-SUFFIX,fastlylb.net
+DOMAIN-SUFFIX,fastlystatus.com

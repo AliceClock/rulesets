@@ -1,0 +1,26 @@
+# Core
+DOMAIN-SUFFIX,chat.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,chatgpt.site
+DOMAIN-SUFFIX,crixet.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaistatsig.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,openai.com
+DOMAIN,cdn.openaimerge.com
+DOMAIN-SUFFIX,sora.com
+
+# CDN
+DOMAIN,openaipublic.azureedge.net
+DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
+
+# Object Storage
+DOMAIN,openaipublic.blob.core.windows.net
+DOMAIN,openaiassets.blob.core.windows.net
+
+# Authentication
+DOMAIN,client-api.arkoselabs.com
+DOMAIN,openai-api.arkoselabs.com
+
+# Advanced voice
+DOMAIN,chatgpt.livekit.cloud
