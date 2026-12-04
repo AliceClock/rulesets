@@ -1,0 +1,40 @@
+# Core
+DOMAIN-SUFFIX,counter-strike.net
+DOMAIN-SUFFIX,dota2.com
+DOMAIN-SUFFIX,half-life.com
+DOMAIN-SUFFIX,l4d.com
+DOMAIN-SUFFIX,playartifact.com
+DOMAIN-SUFFIX,playdeadlock.com
+DOMAIN-SUFFIX,s.team
+DOMAIN-SUFFIX,steam.tv
+DOMAIN-SUFFIX,steam-api.com
+DOMAIN-SUFFIX,steam-chat.com
+DOMAIN-SUFFIX,steamcommunity.com
+DOMAIN-SUFFIX,steamconnecttest.com
+DOMAIN-SUFFIX,steamcontent.com
+DOMAIN-SUFFIX,steamdeck.com
+DOMAIN-SUFFIX,steamgames.com
+DOMAIN-SUFFIX,steamos.cloud
+DOMAIN-SUFFIX,steampowered.com
+DOMAIN-SUFFIX,steamserver.net
+DOMAIN-SUFFIX,steamstatic.com
+DOMAIN-SUFFIX,steamusercontent.com
+DOMAIN-SUFFIX,steamvr.com
+DOMAIN-SUFFIX,teamfortress.com
+DOMAIN-SUFFIX,thinkwithportals.com
+DOMAIN-SUFFIX,underlords.com
+DOMAIN-SUFFIX,valve.net
+DOMAIN-SUFFIX,valvesoftware.com
+
+# Object Storage
+DOMAIN,steamugcquincy.blob.core.windows.net
+DOMAIN,steamcloudsweden.blob.core.windows.net
+
+# CDN
+DOMAIN,steamcdn-a.akamaihd.net
+DOMAIN,steamstore-a.akamaihd.net
+DOMAIN,steamusercontent-a.akamaihd.net
+DOMAIN,steamuserimages-a.akamaihd.net
+
+# IP / ASN
+IP-ASN,32590,no-resolve

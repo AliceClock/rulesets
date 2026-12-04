@@ -1,0 +1,19 @@
+# Core
+DOMAIN-SUFFIX,brev.dev
+DOMAIN-REGEX,(^|\.)geforce\.(ae|asia|ch|cn|co|com|de|es|fi|fr|id|in|jp|kr|my|no|nz|ph|se|sg|tw|uk|us|uy)$
+DOMAIN-REGEX,(^|\.)geforce\.(co\.(at|id|in|kr|th|uk|ve)|com\.(br|cn|my|pe|ph|sg|tw|uy|ve))$
+DOMAIN-REGEX,(^|\.)geforcenow\.(am|at|be|ch|cl|cn|com|de|dk|es|eu|fi|fr|in|jp|kr|mx|nl|pl|ru|se|us)$
+DOMAIN-REGEX,(^|\.)geforcenow\.(co\.(kr|uk)|com\.(ar|au|br|mx|tw|ve))$
+DOMAIN-SUFFIX,nvcr.io
+DOMAIN-REGEX,(^|\.)nvidia\.(ae|am|asia|at|be|ca|ch|cl|cn|co|com|cz|de|dk|ec|es|eu|fi|fr|id|ie|in|jp|kg|kr|kz|lu|ly|md|mx|my|nl|no|nz|ph|pl|pt|ro|ru|se|sg|tw|ua|uk|us|uy|uz)$
+DOMAIN-REGEX,(^|\.)nvidia\.(co\.(at|id|il|in|jp|kr|nz|th|uk|ve)|com\.(ar|au|bo|br|hk|lv|mx|my|pe|ph|pl|pt|sg|tr|tw|ua|uy|ve))$
+DOMAIN-REGEX,(^|\.)nvidiagrid\.(net|asia|us)$
+DOMAIN-SUFFIX,nvidianews.com
+DOMAIN-REGEX,(^|\.)nvidiashield\.(ae|asia|at|be|ca|ch|cl|co|de|dk|es|eu|fi|fr|ie|in|jp|kr|mx|nz|pl|pt|ro|se|sg|tw|uk|us)$
+DOMAIN-REGEX,(^|\.)nvidiashield\.(co\.(il|in|kr|nz|uk|ve)|com\.(ar|au|cn|hk|mx|pl|sg|tr|tw|ua|ve))$
+DOMAIN-REGEX,(^|\.)purevideo\.(asia|it|us|com\.mx|com\.ua)$
+DOMAIN-SUFFIX,rapids.ai
+DOMAIN-SUFFIX,shotwithgeforce.com
+
+# Custom Service
+DOMAIN,nvidia.custhelp.com
