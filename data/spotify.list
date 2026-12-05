@@ -1,7 +1,5 @@
 # Core
-DOMAIN-SUFFIX,byspotify.com
 DOMAIN-SUFFIX,confidence.dev
-DOMAIN-SUFFIX,lifeatspotify.com
 DOMAIN-SUFFIX,scdn.co
 DOMAIN-SUFFIX,spoti.fi
 DOMAIN-SUFFIX,spotify.app.link
@@ -16,6 +14,8 @@ DOMAIN-SUFFIX,spotifycodes.com
 DOMAIN-SUFFIX,spotifyforbrands.com
 DOMAIN-SUFFIX,spotifyforvendors.com
 DOMAIN-SUFFIX,spotifyjobs.com
+DOMAIN-SUFFIX,byspotify.com
+DOMAIN-SUFFIX,lifeatspotify.com
 
 # CDN
 DOMAIN,audio-ak-spotify-com.akamaized.net

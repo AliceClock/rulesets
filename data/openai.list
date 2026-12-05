@@ -15,8 +15,8 @@ DOMAIN,openaipublic.azureedge.net
 DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 
 # Object Storage
-DOMAIN,openaipublic.blob.core.windows.net
 DOMAIN,openaiassets.blob.core.windows.net
+DOMAIN,openaipublic.blob.core.windows.net
 
 # Authentication
 DOMAIN,client-api.arkoselabs.com

@@ -1,5 +1,4 @@
 # Core
-DOMAIN-SUFFIX,makenotion.com
 DOMAIN-SUFFIX,notion.ai
 DOMAIN-SUFFIX,notion.co
 DOMAIN-SUFFIX,notion.com
@@ -9,6 +8,7 @@ DOMAIN-SUFFIX,notion.so
 DOMAIN-SUFFIX,notion-static.com
 DOMAIN-SUFFIX,notion-status.com
 DOMAIN-SUFFIX,notionusercontent.com
+DOMAIN-SUFFIX,makenotion.com
 
 # Object Storage
 DOMAIN,notion-emojis.s3-us-west-2.amazonaws.com
@@ -16,4 +16,4 @@ DOMAIN,notion-production-snapshots-2.s3.us-west-2.amazonaws.com
 DOMAIN,prod-files-secure.s3.us-west-2.amazonaws.com
 DOMAIN,prod-files-secure-euc1.s3.eu-central-1.amazonaws.com
 DOMAIN,prod-notion-temporary-files-euc1.s3.eu-central-1.amazonaws.com
-DOMAIN-REGEX,^prod-space-[a-z0-9-]+-workers-code-bundles\.s3\.[a-z0-9-]+\.amazonaws\.com$
+DOMAIN-REGEX,^prod-space-[\w-]+-workers-code-bundles\.s3\.[\w-]+\.amazonaws\.com$

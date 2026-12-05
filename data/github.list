@@ -21,17 +21,17 @@ DOMAIN-SUFFIX,githubstatus.com
 DOMAIN-SUFFIX,githubsupport.com
 DOMAIN-SUFFIX,githubuniverse.com
 DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,thegithubshop.com
 DOMAIN-SUFFIX,myoctocat.com
 DOMAIN-SUFFIX,octocaptcha.com
 DOMAIN-SUFFIX,opensource.guide
 DOMAIN-SUFFIX,repo.new
-DOMAIN-SUFFIX,thegithubshop.com
 
 # Authentication
 DOMAIN,github-api.arkoselabs.com
 
 # CDN
-DOMAIN-REGEX,^copilot-reports-[a-z0-9-]+\.b01\.azurefd\.net$
+DOMAIN-REGEX,^copilot-reports-\w+\.b01\.azurefd\.net$
 DOMAIN,github.map.fastly.net
 DOMAIN,github.global.ssl.fastly.net
 
@@ -44,8 +44,8 @@ DOMAIN,github-production-repository-image-32fea6.s3.amazonaws.com
 DOMAIN,github-production-upload-manifest-file-7fdce7.s3.amazonaws.com
 DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com
 DOMAIN,copilotprodattachments.blob.core.windows.net
-DOMAIN-REGEX,^productionresultssa[0-9]+\.blob\.core\.windows\.net$
-DOMAIN-REGEX,^usagereports[a-z0-9]*\.blob\.core\.windows\.net$
+DOMAIN-REGEX,^productionresultssa\d+\.blob\.core\.windows\.net$
+DOMAIN-REGEX,^usagereports\w*\.blob\.core\.windows\.net$
 
 # Real-time Communication
 DOMAIN,production-copilot-host.webpubsub.azure.com
