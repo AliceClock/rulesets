@@ -36,6 +36,11 @@ rule-providers:
   osu:                    { type: file, behavior: classical, format: text, path: ./data/osu.list }
   nvidia:                 { type: file, behavior: classical, format: text, path: ./data/nvidia.list }
   spacex:                 { type: file, behavior: classical, format: text, path: ./data/spacex.list }
+  bing:                   { type: file, behavior: classical, format: text, path: ./data/bing.list }
+  microsoftdeveloper:     { type: file, behavior: classical, format: text, path: ./data/microsoftdeveloper.list }
+  microsoft365:           { type: file, behavior: classical, format: text, path: ./data/microsoft365.list }
+  windows:                { type: file, behavior: classical, format: text, path: ./data/windows.list }
+  xbox:                   { type: file, behavior: classical, format: text, path: ./data/xbox.list }
 
   # Layer 3: 第三方基础 SaaS / 认证 / 支付 / 客服 / 监控
   livekit:                { type: file, behavior: classical, format: text, path: ./data/livekit.list }
@@ -57,8 +62,9 @@ rule-providers:
   cloudflare:             { type: file, behavior: classical, format: text, path: ./data/cloudflare.list }
   fastly:                 { type: file, behavior: classical, format: text, path: ./data/fastly.list }
 
-  # Layer 5: 泛零售父级规则
+  # Layer 5: 厂商通用域名
   amazoncom:              { type: file, behavior: classical, format: text, path: ./data/amazoncom.list }
+  microsoft:              { type: file, behavior: classical, format: text, path: ./data/microsoft.list }
 
 # 方案 3：通过 SUB-RULE 按桌面/CLI 进程精准隔离共享遥测与风控域名，避免污染其他应用
 sub-rules:
@@ -155,6 +161,13 @@ rules:
   - RULE-SET,nvidia,PROXY
   - RULE-SET,spacex,PROXY
 
+  # 2.5 Microsoft 产品服务
+  - RULE-SET,bing,DIRECT
+  - RULE-SET,microsoftdeveloper,DIRECT
+  - RULE-SET,microsoft365,DIRECT
+  - RULE-SET,windows,DIRECT
+  - RULE-SET,xbox,DIRECT
+
   # ==========================================================
   # 第 3 层：第三方基础 SaaS / 认证 / 支付 / 客服 / 监控
   # ==========================================================
@@ -172,7 +185,7 @@ rules:
   - RULE-SET,sentry,PROXY
 
   # ==========================================================
-  # 第 4 层：云与 CDN 平台（aws 必须早于 amazoncom）
+  # 第 4 层：云与 CDN 平台（早于厂商通用域名）
   # ==========================================================
   - RULE-SET,aws,PROXY
   - RULE-SET,azure,PROXY
@@ -180,9 +193,10 @@ rules:
   - RULE-SET,fastly,PROXY
 
   # ==========================================================
-  # 第 5 层：泛零售父级规则
+  # 第 5 层：厂商通用域名
   # ==========================================================
   - RULE-SET,amazoncom,PROXY
+  - RULE-SET,microsoft,DIRECT
 
   # ==========================================================
   # 第 6 层：最终兜底

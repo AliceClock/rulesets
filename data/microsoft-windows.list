@@ -1,0 +1,24 @@
+# Windows and Windows 365 Cloud PC
+DOMAIN-SUFFIX,windows.com
+DOMAIN,windows.cloud.microsoft
+DOMAIN,windows365.microsoft.com
+
+# Windows Update and Delivery Optimization (also used by Store and PC Game Pass)
+DOMAIN-SUFFIX,update.microsoft.com
+DOMAIN-SUFFIX,windowsupdate.com
+DOMAIN-SUFFIX,windowsupdate.microsoft.com
+DOMAIN-SUFFIX,delivery.mp.microsoft.com
+DOMAIN,emdl.ws.microsoft.com
+DOMAIN-SUFFIX,prod.do.dsp.mp.microsoft.com
+DOMAIN,tsfe.trafficshaping.dsp.mp.microsoft.com
+
+# Network Connectivity Status Indicator
+DOMAIN-SUFFIX,msftconnecttest.com
+DOMAIN-SUFFIX,msftncsi.com
+
+# Device metadata, Windows Defender and the Windows Store client
+DOMAIN,dmd.metaservices.microsoft.com
+DOMAIN,wdcp.microsoft.com
+DOMAIN,livetileedge.dsx.mp.microsoft.com
+DOMAIN,storeedgefd.dsx.mp.microsoft.com
+DOMAIN,storecatalogrevocation.storequality.microsoft.com

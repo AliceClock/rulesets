@@ -1,0 +1,26 @@
+# Developer portal, blogs and Microsoft Learn
+DOMAIN,developer.microsoft.com
+DOMAIN,dev.windows.com
+DOMAIN,devblogs.microsoft.com
+DOMAIN,docs.microsoft.com
+DOMAIN,learn.microsoft.com
+DOMAIN,msdn.microsoft.com
+
+# .NET SDK, runtime and NuGet packages
+DOMAIN-SUFFIX,dotnet.microsoft.com
+DOMAIN-SUFFIX,nuget.org
+
+# Visual Studio and the extension marketplace
+DOMAIN-SUFFIX,visualstudio.microsoft.com
+DOMAIN,download.visualstudio.com
+DOMAIN,marketplace.visualstudio.com
+DOMAIN-SUFFIX,gallery.vsassets.io
+DOMAIN-SUFFIX,gallerycdn.vsassets.io
+
+# Visual Studio Code, updates and settings sync
+DOMAIN-SUFFIX,code.visualstudio.com
+DOMAIN-SUFFIX,vscode.dev
+DOMAIN-SUFFIX,vscode-cdn.net
+DOMAIN,vscode.download.prss.microsoft.com
+DOMAIN,vscode-sync.trafficmanager.net
+DOMAIN,vscode-sync-insiders.trafficmanager.net

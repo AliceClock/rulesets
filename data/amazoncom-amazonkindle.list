@@ -15,6 +15,7 @@ DOMAIN,lesen.amazon.de
 DOMAIN,lezen.amazon.nl
 DOMAIN,lire.amazon.fr
 
+# Core
 DOMAIN,cde-ta-g7g.amazon.com
 DOMAIN,det-ta-g7g.amazon.com
 DOMAIN,dp-gw-na.amazon.com

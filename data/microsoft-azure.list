@@ -4,8 +4,13 @@ DOMAIN-SUFFIX,azure.microsoft.com
 DOMAIN-SUFFIX,azure.net
 DOMAIN-SUFFIX,azuremarketplace.microsoft.com
 DOMAIN-SUFFIX,windowsazure.com
+DOMAIN,management.core.windows.net
+
+# Microsoft Entra administration and seamless SSO
+DOMAIN,entra.microsoft.com
 DOMAIN-SUFFIX,microsoftazuread-sso.com
 
+# DNS and content delivery
 DOMAIN-SUFFIX,azure-dns.com
 DOMAIN-SUFFIX,azure-dns.info
 DOMAIN-SUFFIX,azure-dns.net
@@ -15,6 +20,8 @@ DOMAIN-SUFFIX,azureedge.net
 DOMAIN-SUFFIX,azurefd.net
 DOMAIN-SUFFIX,msecnd.net
 
+# Application hosting and configuration
+DOMAIN-SUFFIX,azconfig.io
 DOMAIN-SUFFIX,azurecontainer.io
 DOMAIN-SUFFIX,azurecontainerapps.io
 DOMAIN-SUFFIX,azurecr.io
@@ -22,19 +29,28 @@ DOMAIN-SUFFIX,azurestaticapps.net
 DOMAIN-SUFFIX,azurewebsites.net
 DOMAIN-SUFFIX,cloudapp.net
 
+# Azure DevOps
+DOMAIN-SUFFIX,vsassets.io
+DOMAIN-SUFFIX,vsblob.visualstudio.com
+
+# Storage, databases and analytics
 DOMAIN-SUFFIX,blob.core.windows.net
 DOMAIN-SUFFIX,dfs.core.windows.net
 DOMAIN-SUFFIX,file.core.windows.net
 DOMAIN-SUFFIX,queue.core.windows.net
 DOMAIN-SUFFIX,table.core.windows.net
 DOMAIN-SUFFIX,web.core.windows.net
+DOMAIN-SUFFIX,asazure.windows.net
 DOMAIN-SUFFIX,azurecosmos.net
 DOMAIN-SUFFIX,azuredatabricks.net
 DOMAIN-SUFFIX,database.windows.net
+DOMAIN-SUFFIX,kusto.windows.net
 
+# IoT
 DOMAIN-SUFFIX,azure-devices.net
 DOMAIN-SUFFIX,azureiotcentral.com
 
+# APIs and messaging
 DOMAIN-SUFFIX,azure-api.net
 DOMAIN-SUFFIX,azurecomm.net
 DOMAIN-SUFFIX,botframework.com

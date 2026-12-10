@@ -1,0 +1,45 @@
+# Microsoft 365 and Office on the web
+DOMAIN-SUFFIX,microsoft365.com
+DOMAIN-SUFFIX,office.com
+DOMAIN-SUFFIX,office365.com
+DOMAIN,office.live.com
+DOMAIN-SUFFIX,officeapps.live.com
+DOMAIN,officeclient.microsoft.com
+DOMAIN,admin.microsoft.com
+DOMAIN,admin.cloud.microsoft
+DOMAIN,excel.cloud.microsoft
+DOMAIN,forms.cloud.microsoft
+DOMAIN,m365.cloud.microsoft
+DOMAIN,powerpoint.cloud.microsoft
+DOMAIN,word.cloud.microsoft
+
+# Outlook and Exchange Online
+DOMAIN-SUFFIX,outlook.com
+DOMAIN-SUFFIX,outlookmobile.com
+DOMAIN,outlook.cloud.microsoft
+DOMAIN,outlook.live.com
+DOMAIN-SUFFIX,mx.microsoft
+DOMAIN-REGEX,^autodiscover\.[a-z0-9-]+\.onmicrosoft\.com$
+
+# OneDrive and SharePoint
+DOMAIN,1drv.ms
+DOMAIN-SUFFIX,onedrive.com
+DOMAIN,onedrive.cloud.microsoft
+DOMAIN-SUFFIX,onedrive.live.com
+DOMAIN-SUFFIX,files.1drv.com
+DOMAIN-SUFFIX,storage.live.com
+DOMAIN,oneclient.sfx.ms
+DOMAIN-SUFFIX,sharepoint.com
+DOMAIN-SUFFIX,sharepointonline.com
+
+# Teams and OneNote
+DOMAIN-SUFFIX,lync.com
+DOMAIN-SUFFIX,teams.cloud.microsoft
+DOMAIN-SUFFIX,teams.microsoft.com
+DOMAIN-SUFFIX,onenote.com
+
+# Office and SharePoint content delivery
+DOMAIN-SUFFIX,msocdn.com
+DOMAIN-SUFFIX,office.net
+DOMAIN,officecdn.microsoft.com
+DOMAIN,spoprod-a.akamaihd.net

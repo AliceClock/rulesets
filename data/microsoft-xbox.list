@@ -1,0 +1,7 @@
+# Xbox, Game Pass and cloud gaming
+DOMAIN-SUFFIX,xbox.com
+DOMAIN,catalog.gamepass.com
+
+# Xbox network, authentication and game content
+DOMAIN-SUFFIX,xboxlive.com
+DOMAIN,assets.xboxservices.com

@@ -7,7 +7,6 @@ DOMAIN-SUFFIX,a2z.eu
 DOMAIN-SUFFIX,a.co
 DOMAIN-SUFFIX,amzn.asia
 DOMAIN-SUFFIX,amzn.com
-DOMAIN,amzn.eu
 DOMAIN-SUFFIX,amzn.to
 
 DOMAIN-SUFFIX,aboutamazon.com
@@ -30,10 +29,8 @@ DOMAIN-SUFFIX,images-amazon.com
 DOMAIN-SUFFIX,media-amazon.com
 DOMAIN-SUFFIX,ssl-images-amazon.com
 
-# Login with Amazon
 DOMAIN,assets.loginwithamazon.com
 
-# Amazon Pay checkout
 DOMAIN-REGEX,^static-(na|eu|fe)\.payments-amazon\.com$
 
 # CDN

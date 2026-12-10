@@ -1,0 +1,9 @@
+# Bing search and content delivery
+DOMAIN-SUFFIX,bing.com
+DOMAIN-SUFFIX,bing.net
+
+# Bing Places and Bing Maps
+DOMAIN-SUFFIX,bingplaces.com
+DOMAIN,dev.virtualearth.net
+DOMAIN,spatial.virtualearth.net
+DOMAIN-SUFFIX,tiles.virtualearth.net

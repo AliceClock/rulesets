@@ -1,0 +1,27 @@
+# Microsoft sites and shared links
+DOMAIN-SUFFIX,microsoft
+DOMAIN-SUFFIX,microsoft.com
+DOMAIN,aka.ms
+DOMAIN-SUFFIX,msn.com
+
+# Microsoft accounts and shared Microsoft Entra sign-in
+DOMAIN-SUFFIX,live.com
+DOMAIN-SUFFIX,microsoftonline.com
+DOMAIN-SUFFIX,microsoftonline-p.com
+DOMAIN,clientconfig.microsoftonline-p.net
+DOMAIN-SUFFIX,msftidentity.com
+DOMAIN-SUFFIX,msidentity.com
+DOMAIN-SUFFIX,onmicrosoft.com
+DOMAIN,accounts.accesscontrol.windows.net
+DOMAIN,enterpriseregistration.windows.net
+DOMAIN,graph.windows.net
+DOMAIN,login.windows.net
+
+# Authentication assets
+DOMAIN-SUFFIX,msauth.net
+DOMAIN-SUFFIX,msauthimages.net
+DOMAIN-SUFFIX,msftauth.net
+DOMAIN-SUFFIX,msftauthimages.net
+
+# Shared Microsoft Store images
+DOMAIN,store-images.s-microsoft.com
