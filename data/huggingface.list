@@ -1,7 +1,6 @@
 # Core
 DOMAIN-SUFFIX,hf.co
-DOMAIN-SUFFIX,hf.space
-DOMAIN-SUFFIX,huggingface.cloud
-DOMAIN-SUFFIX,huggingface.cn
 DOMAIN-SUFFIX,huggingface.co
 DOMAIN-SUFFIX,huggingface.com
+DOMAIN-SUFFIX,hf.space
+DOMAIN-SUFFIX,huggingface.cloud

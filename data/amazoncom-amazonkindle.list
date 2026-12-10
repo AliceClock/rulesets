@@ -1,0 +1,22 @@
+# Core
+DOMAIN-SUFFIX,kindle.amazon.com
+DOMAIN-SUFFIX,kindle.amazon.dev
+DOMAIN-SUFFIX,kindle.com
+DOMAIN,a4k.amazon.com
+DOMAIN,kindle-digital-delivery.amazon.com
+DOMAIN,kindle-time.amazon.com
+
+DOMAIN-REGEX,(^|\.)read\.amazon\.(com|ca|de|es|fr|in|it|nl|co\.(jp|uk)|com\.(au|br|mx))$
+DOMAIN,leer.amazon.com.mx
+DOMAIN,leer.amazon.es
+DOMAIN,leggi.amazon.it
+DOMAIN,ler.amazon.com.br
+DOMAIN,lesen.amazon.de
+DOMAIN,lezen.amazon.nl
+DOMAIN,lire.amazon.fr
+
+DOMAIN,cde-ta-g7g.amazon.com
+DOMAIN,det-ta-g7g.amazon.com
+DOMAIN,dp-gw-na.amazon.com
+DOMAIN,firs-ta-g7g.amazon.com
+DOMAIN,todo-ta-g7g.amazon.com

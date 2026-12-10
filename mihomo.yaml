@@ -1,0 +1,190 @@
+# Mihomo 规则集与分流顺序配置模板
+# 策略组占位名：AI / STREAMING / JP / TELEGRAM / PROXY / DIRECT / REJECT（请按自身配置替换）
+
+rule-providers:
+  # Layer 1: 专项子规则（遥测 / 下载 / Amazon 子服务）
+  anthropic-telemetry:    { type: file, behavior: classical, format: text, path: ./data/anthropic-telemetry.list }
+  openai-telemetry:       { type: file, behavior: classical, format: text, path: ./data/openai-telemetry.list }
+  valve-download:         { type: file, behavior: classical, format: text, path: ./data/valve-download.list }
+  epicgames-download:     { type: file, behavior: classical, format: text, path: ./data/epicgames-download.list }
+  amazoncom-primevideo:   { type: file, behavior: classical, format: text, path: ./data/amazoncom-primevideo.list }
+  amazoncom-amazonmusic:  { type: file, behavior: classical, format: text, path: ./data/amazoncom-amazonmusic.list }
+  amazoncom-amazonkindle: { type: file, behavior: classical, format: text, path: ./data/amazoncom-amazonkindle.list }
+
+  # Layer 2: 核心应用规则
+  anthropic:              { type: file, behavior: classical, format: text, path: ./data/anthropic.list }
+  openai:                 { type: file, behavior: classical, format: text, path: ./data/openai.list }
+  spacexsi:               { type: file, behavior: classical, format: text, path: ./data/spacexsi.list }
+  huggingface:            { type: file, behavior: classical, format: text, path: ./data/huggingface.list }
+  civitai:                { type: file, behavior: classical, format: text, path: ./data/civitai.list }
+  dmmcom:                 { type: file, behavior: classical, format: text, path: ./data/dmmcom.list }
+  dwango:                 { type: file, behavior: classical, format: text, path: ./data/dwango.list }
+  eisys:                  { type: file, behavior: classical, format: text, path: ./data/eisys.list }
+  pixiv:                  { type: file, behavior: classical, format: text, path: ./data/pixiv.list }
+  twitchinteractive:      { type: file, behavior: classical, format: text, path: ./data/twitchinteractive.list }
+  spotify:                { type: file, behavior: classical, format: text, path: ./data/spotify.list }
+  telegram:               { type: file, behavior: classical, format: text, path: ./data/telegram.list }
+  discord:                { type: file, behavior: classical, format: text, path: ./data/discord.list }
+  x:                      { type: file, behavior: classical, format: text, path: ./data/x.list }
+  reddit:                 { type: file, behavior: classical, format: text, path: ./data/reddit.list }
+  ehentai:                { type: file, behavior: classical, format: text, path: ./data/ehentai.list }
+  pikpak:                 { type: file, behavior: classical, format: text, path: ./data/pikpak.list }
+  github:                 { type: file, behavior: classical, format: text, path: ./data/github.list }
+  notionlabs:             { type: file, behavior: classical, format: text, path: ./data/notionlabs.list }
+  valve:                  { type: file, behavior: classical, format: text, path: ./data/valve.list }
+  epicgames:              { type: file, behavior: classical, format: text, path: ./data/epicgames.list }
+  osu:                    { type: file, behavior: classical, format: text, path: ./data/osu.list }
+  nvidia:                 { type: file, behavior: classical, format: text, path: ./data/nvidia.list }
+  spacex:                 { type: file, behavior: classical, format: text, path: ./data/spacex.list }
+
+  # Layer 3: 第三方基础 SaaS / 认证 / 支付 / 客服 / 监控
+  livekit:                { type: file, behavior: classical, format: text, path: ./data/livekit.list }
+  workos:                 { type: file, behavior: classical, format: text, path: ./data/workos.list }
+  persona:                { type: file, behavior: classical, format: text, path: ./data/persona.list }
+  stripe:                 { type: file, behavior: classical, format: text, path: ./data/stripe.list }
+  arkoselabs:             { type: file, behavior: classical, format: text, path: ./data/arkoselabs.list }
+  statsig:                { type: file, behavior: classical, format: text, path: ./data/statsig.list }
+  confidence:             { type: file, behavior: classical, format: text, path: ./data/confidence.list }
+  fin:                    { type: file, behavior: classical, format: text, path: ./data/fin.list }
+  zendesk:                { type: file, behavior: classical, format: text, path: ./data/zendesk.list }
+  sift:                   { type: file, behavior: classical, format: text, path: ./data/sift.list }
+  datadog:                { type: file, behavior: classical, format: text, path: ./data/datadog.list }
+  sentry:                 { type: file, behavior: classical, format: text, path: ./data/sentry.list }
+
+  # Layer 4: 云与 CDN 平台
+  aws:                    { type: file, behavior: classical, format: text, path: ./data/aws.list }
+  azure:                  { type: file, behavior: classical, format: text, path: ./data/azure.list }
+  cloudflare:             { type: file, behavior: classical, format: text, path: ./data/cloudflare.list }
+  fastly:                 { type: file, behavior: classical, format: text, path: ./data/fastly.list }
+
+  # Layer 5: 泛零售父级规则
+  amazoncom:              { type: file, behavior: classical, format: text, path: ./data/amazoncom.list }
+
+# 方案 3：通过 SUB-RULE 按桌面/CLI 进程精准隔离共享遥测与风控域名，避免污染其他应用
+sub-rules:
+  anthropic-app:
+    # Anthropic 专属遥测（如需放行防风控可改为 AI）
+    - RULE-SET,anthropic-telemetry,REJECT
+    # 共享反欺诈风控跟随 AI 出口（不建议 REJECT，避免绑卡/登录风控）
+    - RULE-SET,sift,AI
+    # 共享遥测/错误上报仅在本进程内隔离处理（如需保留可改为 AI）
+    - RULE-SET,datadog,REJECT
+    - RULE-SET,sentry,REJECT
+    # 共享认证/特性开关/支付/客服跟随 AI 出口
+    - RULE-SET,statsig,AI
+    - RULE-SET,workos,AI
+    - RULE-SET,persona,AI
+    - RULE-SET,fin,AI
+    - RULE-SET,stripe,AI
+    # 其余流量退回主 rules 继续匹配
+    - MATCH,PASS
+
+  openai-app:
+    # OpenAI 专属遥测（如需放行可改为 AI）
+    - RULE-SET,openai-telemetry,REJECT
+    # 共享遥测/错误上报仅在本进程内隔离处理（如需保留可改为 AI）
+    - RULE-SET,datadog,REJECT
+    - RULE-SET,sentry,REJECT
+    # 共享语音/认证/特性开关/支付/客服跟随 AI 出口
+    - RULE-SET,livekit,AI
+    - RULE-SET,arkoselabs,AI
+    - RULE-SET,statsig,AI
+    - RULE-SET,workos,AI
+    - RULE-SET,persona,AI
+    - RULE-SET,fin,AI
+    - RULE-SET,stripe,AI
+    # 其余流量退回主 rules 继续匹配
+    - MATCH,PASS
+
+rules:
+  # ==========================================================
+  # 第 0 层：客户端进程级隔离（方案 3：零跨应用污染）
+  # 需开启 find-process-mode: strict / always
+  # ==========================================================
+  - SUB-RULE,(PROCESS-NAME-REGEX,(?i)^claude(\.exe|\s+helper.*)?$),anthropic-app
+  - SUB-RULE,(PROCESS-NAME-REGEX,(?i)^(chatgpt(\.exe|\s+helper.*)?|codex(\.exe)?)$),openai-app
+
+  # ==========================================================
+  # 第 1 层：专项子规则（必须早于主应用、SaaS 与云平台）
+  # ==========================================================
+  # 1.1 浏览器/全局生效的厂商专属遥测（已剥离共享 Datadog / Sift，无误伤）
+  - RULE-SET,anthropic-telemetry,REJECT
+  - RULE-SET,openai-telemetry,REJECT
+
+  # 1.2 游戏下载直连（必须早于 valve / epicgames / fastly）
+  - RULE-SET,valve-download,DIRECT
+  - RULE-SET,epicgames-download,DIRECT
+
+  # 1.3 Amazon 垂直子服务（必须早于 amazoncom 与 aws）
+  - RULE-SET,amazoncom-primevideo,STREAMING
+  - RULE-SET,amazoncom-amazonmusic,STREAMING
+  - RULE-SET,amazoncom-amazonkindle,PROXY
+
+  # ==========================================================
+  # 第 2 层：核心应用规则
+  # ==========================================================
+  # 2.1 AI 服务
+  - RULE-SET,anthropic,AI
+  - RULE-SET,openai,AI
+  - RULE-SET,spacexsi,AI
+  - RULE-SET,huggingface,AI
+  - RULE-SET,civitai,PROXY
+
+  # 2.2 日系区域锁定服务
+  - RULE-SET,dmmcom,JP
+  - RULE-SET,dwango,JP
+  - RULE-SET,eisys,JP
+  - RULE-SET,pixiv,JP
+
+  # 2.3 流媒体 / 社交通讯 / 内容平台
+  - RULE-SET,twitchinteractive,STREAMING
+  - RULE-SET,spotify,STREAMING
+  - RULE-SET,telegram,TELEGRAM
+  - RULE-SET,discord,PROXY
+  - RULE-SET,x,PROXY
+  - RULE-SET,reddit,PROXY
+  - RULE-SET,ehentai,PROXY
+  - RULE-SET,pikpak,PROXY
+
+  # 2.4 开发 / 效率 / 游戏主服务
+  - RULE-SET,github,PROXY
+  - RULE-SET,notionlabs,PROXY
+  - RULE-SET,valve,PROXY
+  - RULE-SET,epicgames,PROXY
+  - RULE-SET,osu,PROXY
+  - RULE-SET,nvidia,PROXY
+  - RULE-SET,spacex,PROXY
+
+  # ==========================================================
+  # 第 3 层：第三方基础 SaaS / 认证 / 支付 / 客服 / 监控
+  # ==========================================================
+  - RULE-SET,livekit,AI
+  - RULE-SET,workos,AI
+  - RULE-SET,persona,AI
+  - RULE-SET,stripe,PROXY
+  - RULE-SET,arkoselabs,PROXY
+  - RULE-SET,statsig,AI
+  - RULE-SET,confidence,PROXY
+  - RULE-SET,fin,PROXY
+  - RULE-SET,zendesk,PROXY
+  - RULE-SET,sift,PROXY
+  - RULE-SET,datadog,PROXY
+  - RULE-SET,sentry,PROXY
+
+  # ==========================================================
+  # 第 4 层：云与 CDN 平台（aws 必须早于 amazoncom）
+  # ==========================================================
+  - RULE-SET,aws,PROXY
+  - RULE-SET,azure,PROXY
+  - RULE-SET,cloudflare,PROXY
+  - RULE-SET,fastly,PROXY
+
+  # ==========================================================
+  # 第 5 层：泛零售父级规则
+  # ==========================================================
+  - RULE-SET,amazoncom,PROXY
+
+  # ==========================================================
+  # 第 6 层：最终兜底
+  # ==========================================================
+  - MATCH,DIRECT

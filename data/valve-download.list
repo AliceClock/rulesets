@@ -1,44 +1,17 @@
-# Connection Manager
-DOMAIN-SUFFIX,cm.steampowered.com
-DOMAIN-SUFFIX,steamserver.net
-
-# Download
-DOMAIN,edge.steam-dns.top.comcast.net
-DOMAIN,f3b7q2p3.ssl.hwcdn.net
-DOMAIN,a4e8s8k3.map2.ssl.hwcdn.net
-DOMAIN,xz.pphimalayanrt.com
-DOMAIN,lv.queniujq.cn
-DOMAIN,steampipe.akamaized.net
-DOMAIN,steampipe-kr.akamaized.net
-DOMAIN,steampipe-partner.akamaized.net
-DOMAIN,steam.apac.qtlglb.com
-DOMAIN,steam.eca.qtlglb.com
-DOMAIN,steam.naeu.qtlglb.com
-DOMAIN,steam.ru.qtlglb.com
-DOMAIN,st.dl.bscstorage.net
-DOMAIN,st.dl.eccdnx.com
-DOMAIN,dl.steam.clngaa.com
+# Core
+DOMAIN-SUFFIX,steamcontent.com
 
 # CDN
-DOMAIN,steambroadcast.akamaized.net
-DOMAIN,steamcdn-a.akamaihd.net
-DOMAIN,steamcommunity-a.akamaihd.net
-DOMAIN,steammobile.akamaized.net
-DOMAIN,steamstore-a.akamaihd.net
-DOMAIN,steamusercontent-a.akamaihd.net
-DOMAIN,steamuserimages-a.akamaihd.net
-DOMAIN,steamvideo-a.akamaihd.net
+DOMAIN,steampipe-kr.akamaized.net
+DOMAIN,steampipe-partner.akamaized.net
+DOMAIN,steampipe.akamaized.net
+
+DOMAIN-SUFFIX,st.dl.bscstorage.net
+DOMAIN-SUFFIX,st.dl.eccdnx.com
+DOMAIN-SUFFIX,st.dl.pinyuncloud.com
+DOMAIN,dl.steam.clngaa.com
+DOMAIN,edge.steam-dns.top.comcast.net
+DOMAIN,lv.queniujq.cn
 DOMAIN,steam.cdn.on.net
-DOMAIN,steam.cdn.orcon.net.nz
-DOMAIN,steam.cdn.slingshot.co.nz
 DOMAIN,steam.cdn.webra.ru
-DOMAIN,akamai.cdn.steampipe.steamcontent.com
-DOMAIN,alibaba.cdn.steampipe.steamcontent.com
-DOMAIN,comcast.cdn.steampipe.steamcontent.com
-DOMAIN,edgenext.cdn.steampipe.steamcontent.com
-DOMAIN,fastly.cdn.steampipe.steamcontent.com
-DOMAIN,google.cdn.steampipe.steamcontent.com
-DOMAIN,google2.cdn.steampipe.steamcontent.com
-DOMAIN,google3.cdn.steampipe.steamcontent.com
-DOMAIN,telus.cdn.steampipe.steamcontent.com
-DOMAIN-REGEX,^valve\..+\.cdn\.steampipe\.steamcontent\.com$
+DOMAIN,xz.pphimalayanrt.com

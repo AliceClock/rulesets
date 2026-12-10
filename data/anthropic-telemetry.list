@@ -1,6 +1,6 @@
-# Telemetry
+# Core
 DOMAIN,a-api.anthropic.com
 DOMAIN,a-cdn.anthropic.com
-DOMAIN,browser-intake-us5-datadoghq.com
+
+# Telemetry
 DOMAIN,o1158394.ingest.us.sentry.io
-DOMAIN,api3.siftscience.com

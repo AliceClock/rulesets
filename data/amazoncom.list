@@ -1,0 +1,40 @@
+# Core
+DOMAIN-SUFFIX,amazon
+DOMAIN-REGEX,(^|\.)amazon\.(ae|at|ca|de|eg|es|eu|fr|ie|in|it|jp|nl|pl|sa|se|sg|com|co\.(jp|uk|za)|com\.(au|be|br|mx|tr))$
+DOMAIN-SUFFIX,a2z.com
+DOMAIN-SUFFIX,a2z.eu
+
+DOMAIN-SUFFIX,a.co
+DOMAIN-SUFFIX,amzn.asia
+DOMAIN-SUFFIX,amzn.com
+DOMAIN,amzn.eu
+DOMAIN-SUFFIX,amzn.to
+
+DOMAIN-SUFFIX,aboutamazon.com
+DOMAIN-SUFFIX,amazon.dev
+DOMAIN-SUFFIX,amazon.jobs
+DOMAIN-SUFFIX,amazon.science
+
+DOMAIN-SUFFIX,associates-amazon.com
+DOMAIN,developer.amazonservices.com
+
+DOMAIN-SUFFIX,amazondrive.com
+DOMAIN-SUFFIX,amazonphotos.com
+
+DOMAIN-SUFFIX,amazonpay.com
+DOMAIN-SUFFIX,amazonpay.in
+DOMAIN-SUFFIX,amazonpayments.com
+DOMAIN-SUFFIX,payfort.com
+
+DOMAIN-SUFFIX,images-amazon.com
+DOMAIN-SUFFIX,media-amazon.com
+DOMAIN-SUFFIX,ssl-images-amazon.com
+
+# Login with Amazon
+DOMAIN,assets.loginwithamazon.com
+
+# Amazon Pay checkout
+DOMAIN-REGEX,^static-(na|eu|fe)\.payments-amazon\.com$
+
+# CDN
+DOMAIN,amazon-pay.brightspotcdn.com

@@ -1,20 +1,15 @@
-# Download
-DOMAIN,epicgames-download1.akamaized.net
-DOMAIN,download.epicgames.com
-DOMAIN,download2.epicgames.com
-DOMAIN,download3.epicgames.com
-DOMAIN,download4.epicgames.com
+# Core
+DOMAIN-REGEX,^cdn[12]\.epicgames\.com$
+DOMAIN-REGEX,^download[2-4]?\.epicgames\.com$
 DOMAIN,fastly-download.epicgames.com
-DOMAIN,egdownload.fastly-edge.com
-DOMAIN,downloadeg1-1251447533.file.myqcloud.com
-DOMAIN,epicgames-download1-1251447533.file.myqcloud.com
-
-# CDN
-DOMAIN,cdn1.epicgames.com
-DOMAIN,cdn2.epicgames.com
 DOMAIN,cloudflare.epicgamescdn.com
 DOMAIN,egs-cloudfront-chunks.epicgamescdn.com
+DOMAIN-REGEX,^cdn[12]?\.unrealengine\.com$
+
+# CDN
+DOMAIN,epicgames-download1.akamaized.net
+DOMAIN,epicgames.akamaized.net
+DOMAIN,egdownload.fastly-edge.com
 DOMAIN,cdn1-epicgames-1251447533.file.myqcloud.com
-DOMAIN,cdn.unrealengine.com
-DOMAIN,cdn1.unrealengine.com
-DOMAIN,cdn2.unrealengine.com
+DOMAIN,downloadeg1-1251447533.file.myqcloud.com
+DOMAIN,epicgames-download1-1251447533.file.myqcloud.com

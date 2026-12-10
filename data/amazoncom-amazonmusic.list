@@ -1,0 +1,11 @@
+# Core
+DOMAIN-SUFFIX,amazonmusic.com
+DOMAIN-REGEX,(^|\.)music\.amazon\.(com|ca|de|es|fr|in|it|co\.(jp|uk)|com\.(au|br|mx))$
+DOMAIN,music-xray-service.amazon.com
+DOMAIN-SUFFIX,music.a2z.com
+DOMAIN-SUFFIX,music.amazon.dev
+
+# CDN
+DOMAIN,d17vo8z6jop21h.cloudfront.net
+DOMAIN,d5fx445wy2wpk.cloudfront.net
+DOMAIN,dcak1v8awo887.cloudfront.net
