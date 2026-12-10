@@ -1,0 +1,4 @@
+# Event ingestion only
+DOMAIN-SUFFIX,ingest.sentry.io
+DOMAIN-SUFFIX,ingest.us.sentry.io
+DOMAIN-SUFFIX,ingest.de.sentry.io

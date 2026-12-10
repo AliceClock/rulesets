@@ -7,6 +7,7 @@ DOMAIN-SUFFIX,notion.site
 DOMAIN-SUFFIX,notion.so
 DOMAIN-SUFFIX,makenotion.com
 
+DOMAIN-SUFFIX,notion-custom.com
 DOMAIN-SUFFIX,notion-static.com
 DOMAIN-SUFFIX,notion-status.com
 DOMAIN-SUFFIX,notionusercontent.com
@@ -18,3 +19,6 @@ DOMAIN,prod-files-secure-euc1.s3.eu-central-1.amazonaws.com
 DOMAIN,prod-files-secure.s3.us-west-2.amazonaws.com
 DOMAIN,prod-notion-temporary-files-euc1.s3.eu-central-1.amazonaws.com
 DOMAIN-REGEX,^prod-space-[\w-]+-workers-code-bundles\.s3\.[\w-]+\.amazonaws\.com$
+
+# Client to Notion (https://www.notion.com/help/allowlist-ip)
+IP-CIDR,208.103.161.0/24,no-resolve

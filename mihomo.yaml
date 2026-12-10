@@ -1,26 +1,37 @@
-# Mihomo 规则集与分流顺序配置模板
-# 策略组占位名：AI / STREAMING / JP / TELEGRAM / PROXY / DIRECT / REJECT（请按自身配置替换）
+# 规则集的出口在 proxy-groups 中独立选择。将本机节点或订阅合入此配置后使用。
+find-process-mode: strict
 
 rule-providers:
-  # Layer 1: 专项子规则（遥测 / 下载 / Amazon 子服务）
+  # 厂商专属遥测
   anthropic-telemetry:    { type: file, behavior: classical, format: text, path: ./data/anthropic-telemetry.list }
   openai-telemetry:       { type: file, behavior: classical, format: text, path: ./data/openai-telemetry.list }
+
+  # 仅匹配官方语音地址的 UDP 3478 流量
+  openai-voice:           { type: file, behavior: classical, format: text, path: ./data/openai-voice.list }
+
+  # 游戏下载
   valve-download:         { type: file, behavior: classical, format: text, path: ./data/valve-download.list }
   epicgames-download:     { type: file, behavior: classical, format: text, path: ./data/epicgames-download.list }
+
+  # Amazon 子服务
   amazoncom-primevideo:   { type: file, behavior: classical, format: text, path: ./data/amazoncom-primevideo.list }
   amazoncom-amazonmusic:  { type: file, behavior: classical, format: text, path: ./data/amazoncom-amazonmusic.list }
   amazoncom-amazonkindle: { type: file, behavior: classical, format: text, path: ./data/amazoncom-amazonkindle.list }
 
-  # Layer 2: 核心应用规则
+  # AI 与开发平台
   anthropic:              { type: file, behavior: classical, format: text, path: ./data/anthropic.list }
   openai:                 { type: file, behavior: classical, format: text, path: ./data/openai.list }
   spacexsi:               { type: file, behavior: classical, format: text, path: ./data/spacexsi.list }
   huggingface:            { type: file, behavior: classical, format: text, path: ./data/huggingface.list }
   civitai:                { type: file, behavior: classical, format: text, path: ./data/civitai.list }
+
+  # 日本服务
   dmmcom:                 { type: file, behavior: classical, format: text, path: ./data/dmmcom.list }
   dwango:                 { type: file, behavior: classical, format: text, path: ./data/dwango.list }
   eisys:                  { type: file, behavior: classical, format: text, path: ./data/eisys.list }
   pixiv:                  { type: file, behavior: classical, format: text, path: ./data/pixiv.list }
+
+  # 流媒体、社交与内容
   twitchinteractive:      { type: file, behavior: classical, format: text, path: ./data/twitchinteractive.list }
   spotify:                { type: file, behavior: classical, format: text, path: ./data/spotify.list }
   telegram:               { type: file, behavior: classical, format: text, path: ./data/telegram.list }
@@ -29,6 +40,8 @@ rule-providers:
   reddit:                 { type: file, behavior: classical, format: text, path: ./data/reddit.list }
   ehentai:                { type: file, behavior: classical, format: text, path: ./data/ehentai.list }
   pikpak:                 { type: file, behavior: classical, format: text, path: ./data/pikpak.list }
+
+  # 开发、效率、游戏及其他
   github:                 { type: file, behavior: classical, format: text, path: ./data/github.list }
   notionlabs:             { type: file, behavior: classical, format: text, path: ./data/notionlabs.list }
   valve:                  { type: file, behavior: classical, format: text, path: ./data/valve.list }
@@ -37,154 +50,224 @@ rule-providers:
   nvidia:                 { type: file, behavior: classical, format: text, path: ./data/nvidia.list }
   spacex:                 { type: file, behavior: classical, format: text, path: ./data/spacex.list }
 
-  # Layer 3: 第三方基础 SaaS / 认证 / 支付 / 客服 / 监控
+  # 共享服务
   livekit:                { type: file, behavior: classical, format: text, path: ./data/livekit.list }
   workos:                 { type: file, behavior: classical, format: text, path: ./data/workos.list }
   persona:                { type: file, behavior: classical, format: text, path: ./data/persona.list }
   stripe:                 { type: file, behavior: classical, format: text, path: ./data/stripe.list }
   arkoselabs:             { type: file, behavior: classical, format: text, path: ./data/arkoselabs.list }
+  hcaptcha:               { type: file, behavior: classical, format: text, path: ./data/hcaptcha.list }
   statsig:                { type: file, behavior: classical, format: text, path: ./data/statsig.list }
   confidence:             { type: file, behavior: classical, format: text, path: ./data/confidence.list }
   fin:                    { type: file, behavior: classical, format: text, path: ./data/fin.list }
   zendesk:                { type: file, behavior: classical, format: text, path: ./data/zendesk.list }
   sift:                   { type: file, behavior: classical, format: text, path: ./data/sift.list }
+  datadog-telemetry:      { type: file, behavior: classical, format: text, path: ./data/datadog-telemetry.list }
+  sentry-telemetry:       { type: file, behavior: classical, format: text, path: ./data/sentry-telemetry.list }
   datadog:                { type: file, behavior: classical, format: text, path: ./data/datadog.list }
   sentry:                 { type: file, behavior: classical, format: text, path: ./data/sentry.list }
 
-  # Layer 4: 云与 CDN 平台
+  # 云与 CDN
   aws:                    { type: file, behavior: classical, format: text, path: ./data/aws.list }
   azure:                  { type: file, behavior: classical, format: text, path: ./data/azure.list }
   cloudflare:             { type: file, behavior: classical, format: text, path: ./data/cloudflare.list }
   fastly:                 { type: file, behavior: classical, format: text, path: ./data/fastly.list }
 
-  # Layer 5: 泛零售父级规则
+  # Amazon 主站
   amazoncom:              { type: file, behavior: classical, format: text, path: ./data/amazoncom.list }
 
-# 方案 3：通过 SUB-RULE 按桌面/CLI 进程精准隔离共享遥测与风控域名，避免污染其他应用
+proxy-groups:
+  # 普通组只引用实际节点，无节点时拒绝连接。下载和兜底默认直连。
+  # 厂商专属遥测
+  - { name: proxy-anthropic-telemetry, type: select, include-all: true, proxies: [REJECT, DIRECT] }
+  - { name: proxy-openai-telemetry, type: select, include-all: true, proxies: [REJECT, DIRECT] }
+  # 仅匹配官方语音地址的 UDP 3478 流量
+  - { name: proxy-openai-voice, type: select, include-all: true, empty-fallback: REJECT }
+  # 游戏下载
+  - { name: proxy-valve-download, type: select, include-all: true, proxies: [DIRECT, REJECT] }
+  - { name: proxy-epicgames-download, type: select, include-all: true, proxies: [DIRECT, REJECT] }
+  # Amazon 子服务
+  - { name: proxy-amazoncom-primevideo, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-amazoncom-amazonmusic, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-amazoncom-amazonkindle, type: select, include-all: true, empty-fallback: REJECT }
+  # AI 与开发平台
+  - { name: proxy-anthropic, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-openai, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-spacexsi, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-huggingface, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-civitai, type: select, include-all: true, empty-fallback: REJECT }
+  # 日本服务
+  - { name: proxy-dmmcom, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-dwango, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-eisys, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-pixiv, type: select, include-all: true, empty-fallback: REJECT }
+  # 流媒体、社交与内容
+  - { name: proxy-twitchinteractive, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-spotify, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-telegram, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-discord, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-x, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-reddit, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-ehentai, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-pikpak, type: select, include-all: true, empty-fallback: REJECT }
+  # 开发、效率、游戏及其他
+  - { name: proxy-github, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-notionlabs, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-valve, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-epicgames, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-osu, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-nvidia, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-spacex, type: select, include-all: true, empty-fallback: REJECT }
+  # 共享服务
+  - { name: proxy-livekit, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-workos, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-persona, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-stripe, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-arkoselabs, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-hcaptcha, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-statsig, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-confidence, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-fin, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-zendesk, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-sift, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-datadog-telemetry, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-sentry-telemetry, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-datadog, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-sentry, type: select, include-all: true, empty-fallback: REJECT }
+  # 云与 CDN
+  - { name: proxy-aws, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-azure, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-cloudflare, type: select, include-all: true, empty-fallback: REJECT }
+  - { name: proxy-fastly, type: select, include-all: true, empty-fallback: REJECT }
+  # Amazon 主站
+  - { name: proxy-amazoncom, type: select, include-all: true, empty-fallback: REJECT }
+  # 未命中其他规则的连接
+  - { name: proxy-fallback, type: select, include-all: true, proxies: [DIRECT, REJECT] }
+
+  # anthropic 进程的共享服务可单独改选节点
+  - { name: proxy-anthropic-app-datadog-telemetry, type: select, include-all: true, proxies: [REJECT, DIRECT] }
+  - { name: proxy-anthropic-app-sentry-telemetry, type: select, include-all: true, proxies: [REJECT, DIRECT] }
+  - { name: proxy-anthropic-app-sift, type: select, include-all: true, proxies: [proxy-anthropic, DIRECT, REJECT] }
+  - { name: proxy-anthropic-app-statsig, type: select, include-all: true, proxies: [proxy-anthropic, DIRECT, REJECT] }
+  - { name: proxy-anthropic-app-workos, type: select, include-all: true, proxies: [proxy-anthropic, DIRECT, REJECT] }
+  - { name: proxy-anthropic-app-persona, type: select, include-all: true, proxies: [proxy-anthropic, DIRECT, REJECT] }
+  - { name: proxy-anthropic-app-fin, type: select, include-all: true, proxies: [proxy-anthropic, DIRECT, REJECT] }
+  - { name: proxy-anthropic-app-stripe, type: select, include-all: true, proxies: [proxy-anthropic, DIRECT, REJECT] }
+
+  # openai 进程的共享服务可单独改选节点
+  - { name: proxy-openai-app-datadog-telemetry, type: select, include-all: true, proxies: [REJECT, DIRECT] }
+  - { name: proxy-openai-app-sentry-telemetry, type: select, include-all: true, proxies: [REJECT, DIRECT] }
+  - { name: proxy-openai-app-challenge, type: select, include-all: true, proxies: [proxy-openai, DIRECT, REJECT] }
+  - { name: proxy-openai-app-livekit, type: select, include-all: true, proxies: [proxy-openai, DIRECT, REJECT] }
+  - { name: proxy-openai-app-arkoselabs, type: select, include-all: true, proxies: [proxy-openai, DIRECT, REJECT] }
+  - { name: proxy-openai-app-statsig, type: select, include-all: true, proxies: [proxy-openai, DIRECT, REJECT] }
+  - { name: proxy-openai-app-workos, type: select, include-all: true, proxies: [proxy-openai, DIRECT, REJECT] }
+  - { name: proxy-openai-app-persona, type: select, include-all: true, proxies: [proxy-openai, DIRECT, REJECT] }
+  - { name: proxy-openai-app-fin, type: select, include-all: true, proxies: [proxy-openai, DIRECT, REJECT] }
+  - { name: proxy-openai-app-stripe, type: select, include-all: true, proxies: [proxy-openai, DIRECT, REJECT] }
+
 sub-rules:
   anthropic-app:
-    # Anthropic 专属遥测（如需放行防风控可改为 AI）
-    - RULE-SET,anthropic-telemetry,REJECT
-    # 共享反欺诈风控跟随 AI 出口（不建议 REJECT，避免绑卡/登录风控）
-    - RULE-SET,sift,AI
-    # 共享遥测/错误上报仅在本进程内隔离处理（如需保留可改为 AI）
-    - RULE-SET,datadog,REJECT
-    - RULE-SET,sentry,REJECT
-    # 共享认证/特性开关/支付/客服跟随 AI 出口
-    - RULE-SET,statsig,AI
-    - RULE-SET,workos,AI
-    - RULE-SET,persona,AI
-    - RULE-SET,fin,AI
-    - RULE-SET,stripe,AI
-    # 其余流量退回主 rules 继续匹配
+    - RULE-SET,datadog-telemetry,proxy-anthropic-app-datadog-telemetry
+    - RULE-SET,sentry-telemetry,proxy-anthropic-app-sentry-telemetry
+    - RULE-SET,sift,proxy-anthropic-app-sift
+    - RULE-SET,statsig,proxy-anthropic-app-statsig
+    - RULE-SET,workos,proxy-anthropic-app-workos
+    - RULE-SET,persona,proxy-anthropic-app-persona
+    - RULE-SET,fin,proxy-anthropic-app-fin
+    - RULE-SET,stripe,proxy-anthropic-app-stripe
     - MATCH,PASS
 
   openai-app:
-    # OpenAI 专属遥测（如需放行可改为 AI）
-    - RULE-SET,openai-telemetry,REJECT
-    # 共享遥测/错误上报仅在本进程内隔离处理（如需保留可改为 AI）
-    - RULE-SET,datadog,REJECT
-    - RULE-SET,sentry,REJECT
-    # 共享语音/认证/特性开关/支付/客服跟随 AI 出口
-    - RULE-SET,livekit,AI
-    - RULE-SET,arkoselabs,AI
-    - RULE-SET,statsig,AI
-    - RULE-SET,workos,AI
-    - RULE-SET,persona,AI
-    - RULE-SET,fin,AI
-    - RULE-SET,stripe,AI
-    # 其余流量退回主 rules 继续匹配
+    - RULE-SET,datadog-telemetry,proxy-openai-app-datadog-telemetry
+    - RULE-SET,sentry-telemetry,proxy-openai-app-sentry-telemetry
+    - DOMAIN,challenges.cloudflare.com,proxy-openai-app-challenge
+    - RULE-SET,livekit,proxy-openai-app-livekit
+    - RULE-SET,arkoselabs,proxy-openai-app-arkoselabs
+    - RULE-SET,statsig,proxy-openai-app-statsig
+    - RULE-SET,workos,proxy-openai-app-workos
+    - RULE-SET,persona,proxy-openai-app-persona
+    - RULE-SET,fin,proxy-openai-app-fin
+    - RULE-SET,stripe,proxy-openai-app-stripe
     - MATCH,PASS
 
 rules:
-  # ==========================================================
-  # 第 0 层：客户端进程级隔离（方案 3：零跨应用污染）
-  # 需开启 find-process-mode: strict / always
-  # ==========================================================
+  # 厂商专属遥测
+  - RULE-SET,anthropic-telemetry,proxy-anthropic-telemetry
+  - RULE-SET,openai-telemetry,proxy-openai-telemetry
+
+  # 仅匹配官方语音地址的 UDP 3478 流量
+  - AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,openai-voice)),proxy-openai-voice
+
+  # 游戏下载
+  - RULE-SET,valve-download,proxy-valve-download
+  - RULE-SET,epicgames-download,proxy-epicgames-download
+
+  # Amazon 子服务
+  - RULE-SET,amazoncom-primevideo,proxy-amazoncom-primevideo
+  - RULE-SET,amazoncom-amazonmusic,proxy-amazoncom-amazonmusic
+  - RULE-SET,amazoncom-amazonkindle,proxy-amazoncom-amazonkindle
+
+  # AI 与开发平台
+  - RULE-SET,anthropic,proxy-anthropic
+  - RULE-SET,openai,proxy-openai
+  - RULE-SET,spacexsi,proxy-spacexsi
+  - RULE-SET,huggingface,proxy-huggingface
+  - RULE-SET,civitai,proxy-civitai
+
+  # 日本服务
+  - RULE-SET,dmmcom,proxy-dmmcom
+  - RULE-SET,dwango,proxy-dwango
+  - RULE-SET,eisys,proxy-eisys
+  - RULE-SET,pixiv,proxy-pixiv
+
+  # 流媒体、社交与内容
+  - RULE-SET,twitchinteractive,proxy-twitchinteractive
+  - RULE-SET,spotify,proxy-spotify
+  - RULE-SET,telegram,proxy-telegram
+  - RULE-SET,discord,proxy-discord
+  - RULE-SET,x,proxy-x
+  - RULE-SET,reddit,proxy-reddit
+  - RULE-SET,ehentai,proxy-ehentai
+  - RULE-SET,pikpak,proxy-pikpak
+
+  # 开发、效率、游戏及其他
+  - RULE-SET,github,proxy-github
+  - RULE-SET,notionlabs,proxy-notionlabs
+  - RULE-SET,valve,proxy-valve
+  - RULE-SET,epicgames,proxy-epicgames
+  - RULE-SET,osu,proxy-osu
+  - RULE-SET,nvidia,proxy-nvidia
+  - RULE-SET,spacex,proxy-spacex
+
+  # 专属域名优先。仅共享服务需要进程分流，未命中时由 PASS 回到主规则。
   - SUB-RULE,(PROCESS-NAME-REGEX,(?i)^claude(\.exe|\s+helper.*)?$),anthropic-app
-  - SUB-RULE,(PROCESS-NAME-REGEX,(?i)^(chatgpt(\.exe|\s+helper.*)?|codex(\.exe)?)$),openai-app
+  - SUB-RULE,(PROCESS-NAME-REGEX,(?i)^(chatgpt|codex)(\.exe|\s+helper.*)?$),openai-app
 
-  # ==========================================================
-  # 第 1 层：专项子规则（必须早于主应用、SaaS 与云平台）
-  # ==========================================================
-  # 1.1 浏览器/全局生效的厂商专属遥测（已剥离共享 Datadog / Sift，无误伤）
-  - RULE-SET,anthropic-telemetry,REJECT
-  - RULE-SET,openai-telemetry,REJECT
+  # 共享服务
+  - RULE-SET,livekit,proxy-livekit
+  - RULE-SET,workos,proxy-workos
+  - RULE-SET,persona,proxy-persona
+  - RULE-SET,stripe,proxy-stripe
+  - RULE-SET,arkoselabs,proxy-arkoselabs
+  - RULE-SET,hcaptcha,proxy-hcaptcha
+  - RULE-SET,statsig,proxy-statsig
+  - RULE-SET,confidence,proxy-confidence
+  - RULE-SET,fin,proxy-fin
+  - RULE-SET,zendesk,proxy-zendesk
+  - RULE-SET,sift,proxy-sift
+  - RULE-SET,datadog-telemetry,proxy-datadog-telemetry
+  - RULE-SET,sentry-telemetry,proxy-sentry-telemetry
+  - RULE-SET,datadog,proxy-datadog
+  - RULE-SET,sentry,proxy-sentry
 
-  # 1.2 游戏下载直连（必须早于 valve / epicgames / fastly）
-  - RULE-SET,valve-download,DIRECT
-  - RULE-SET,epicgames-download,DIRECT
+  # 云与 CDN
+  - RULE-SET,aws,proxy-aws
+  - RULE-SET,azure,proxy-azure
+  - RULE-SET,cloudflare,proxy-cloudflare
+  - RULE-SET,fastly,proxy-fastly
 
-  # 1.3 Amazon 垂直子服务（必须早于 amazoncom 与 aws）
-  - RULE-SET,amazoncom-primevideo,STREAMING
-  - RULE-SET,amazoncom-amazonmusic,STREAMING
-  - RULE-SET,amazoncom-amazonkindle,PROXY
+  # Amazon 主站
+  - RULE-SET,amazoncom,proxy-amazoncom
 
-  # ==========================================================
-  # 第 2 层：核心应用规则
-  # ==========================================================
-  # 2.1 AI 服务
-  - RULE-SET,anthropic,AI
-  - RULE-SET,openai,AI
-  - RULE-SET,spacexsi,AI
-  - RULE-SET,huggingface,AI
-  - RULE-SET,civitai,PROXY
-
-  # 2.2 日系区域锁定服务
-  - RULE-SET,dmmcom,JP
-  - RULE-SET,dwango,JP
-  - RULE-SET,eisys,JP
-  - RULE-SET,pixiv,JP
-
-  # 2.3 流媒体 / 社交通讯 / 内容平台
-  - RULE-SET,twitchinteractive,STREAMING
-  - RULE-SET,spotify,STREAMING
-  - RULE-SET,telegram,TELEGRAM
-  - RULE-SET,discord,PROXY
-  - RULE-SET,x,PROXY
-  - RULE-SET,reddit,PROXY
-  - RULE-SET,ehentai,PROXY
-  - RULE-SET,pikpak,PROXY
-
-  # 2.4 开发 / 效率 / 游戏主服务
-  - RULE-SET,github,PROXY
-  - RULE-SET,notionlabs,PROXY
-  - RULE-SET,valve,PROXY
-  - RULE-SET,epicgames,PROXY
-  - RULE-SET,osu,PROXY
-  - RULE-SET,nvidia,PROXY
-  - RULE-SET,spacex,PROXY
-
-  # ==========================================================
-  # 第 3 层：第三方基础 SaaS / 认证 / 支付 / 客服 / 监控
-  # ==========================================================
-  - RULE-SET,livekit,AI
-  - RULE-SET,workos,AI
-  - RULE-SET,persona,AI
-  - RULE-SET,stripe,PROXY
-  - RULE-SET,arkoselabs,PROXY
-  - RULE-SET,statsig,AI
-  - RULE-SET,confidence,PROXY
-  - RULE-SET,fin,PROXY
-  - RULE-SET,zendesk,PROXY
-  - RULE-SET,sift,PROXY
-  - RULE-SET,datadog,PROXY
-  - RULE-SET,sentry,PROXY
-
-  # ==========================================================
-  # 第 4 层：云与 CDN 平台（aws 必须早于 amazoncom）
-  # ==========================================================
-  - RULE-SET,aws,PROXY
-  - RULE-SET,azure,PROXY
-  - RULE-SET,cloudflare,PROXY
-  - RULE-SET,fastly,PROXY
-
-  # ==========================================================
-  # 第 5 层：泛零售父级规则
-  # ==========================================================
-  - RULE-SET,amazoncom,PROXY
-
-  # ==========================================================
-  # 第 6 层：最终兜底
-  # ==========================================================
-  - MATCH,DIRECT
+  - MATCH,proxy-fallback

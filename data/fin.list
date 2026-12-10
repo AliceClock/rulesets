@@ -8,6 +8,7 @@ DOMAIN-SUFFIX,intercom.io
 DOMAIN-SUFFIX,intercom-chat.com
 DOMAIN-SUFFIX,intercom-mail.com
 DOMAIN-SUFFIX,intercom-messenger.com
+DOMAIN,www.intercom-reporting.com
 DOMAIN-SUFFIX,intercom-sheets.com
 DOMAIN-SUFFIX,intercomhelpcenter.com
 DOMAIN-SUFFIX,intercomstatus.com
@@ -16,5 +17,7 @@ DOMAIN-SUFFIX,intercom-attachments.com
 DOMAIN-SUFFIX,intercom-attachments.eu
 DOMAIN-REGEX,(^|\.)intercom-attachments-[1-9]\.com$
 DOMAIN-SUFFIX,intercomassets.com
+DOMAIN,static.intercomassets.eu
+DOMAIN,uploads.intercomusercontent.com
 DOMAIN-SUFFIX,intercomcdn.com
 DOMAIN-SUFFIX,intercomcdn.eu

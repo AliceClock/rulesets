@@ -1,0 +1,26 @@
+name: Validate rulesets
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install validation dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install PyYAML==6.0.3
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-compatible-v1.19.34.gz
+          echo '2763f5b414527f7baf6dc57e3f82f3ab561eedf34bfd7c2f2cde1f7e592efe06  mihomo.gz' | sha256sum --check
+          gzip -d mihomo.gz
+          chmod +x mihomo
+          curl -fsSL --retry 3 -o ASN.mmdb https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb
+      - name: Validate providers and switch every selector
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" scripts/validate.py --mihomo "$RUNNER_TEMP/mihomo" --asn "$RUNNER_TEMP/ASN.mmdb"

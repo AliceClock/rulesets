@@ -1,0 +1,31 @@
+name: Refresh ChatGPT Voice list
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Regenerate and check for changes
+        id: refresh
+        run: |
+          python3 scripts/update_openai_voice.py
+          if ! git diff --quiet -- data/openai-voice.list; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- data/openai-voice.list >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Publish changed list for review
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: openai-voice
+          path: data/openai-voice.list
+          if-no-files-found: error

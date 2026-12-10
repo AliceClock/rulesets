@@ -12,6 +12,7 @@ DOMAIN-SUFFIX,twitchcon.com
 DOMAIN-SUFFIX,twitchrivals.com
 
 # Streaming (https://ingest.twitch.tv/ingests)
+# Also used by AWS IVS. Keep Twitch ingest ahead of live-video.net.
 DOMAIN,ingest.global-contribute.live-video.net
 DOMAIN,apn10.contribute.live-video.net
 DOMAIN,apn20.contribute.live-video.net

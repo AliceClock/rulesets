@@ -39,3 +39,7 @@ DOMAIN-SUFFIX,azure-api.net
 DOMAIN-SUFFIX,azurecomm.net
 DOMAIN-SUFFIX,botframework.com
 DOMAIN-SUFFIX,servicebus.windows.net
+
+# Azure Machine Learning
+DOMAIN,api.catalog.azureml.ms
+DOMAIN-SUFFIX,api.azureml.ms
